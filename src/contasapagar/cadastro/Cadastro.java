@@ -125,6 +125,31 @@ public class Cadastro {
         return data;
     }
 
+    // Pede um documento e devolve a conta encontrada; devolve null se cancelar
+    private Conta buscarConta(ListaContas lista) {
+        Conta conta = null;
+        boolean valido;
+        do {
+            valido = true;
+            String texto = JOptionPane.showInputDialog("Informe o documento da conta:");
+            if (texto == null) {
+                return null;
+            }
+            try {
+                int documento = Integer.parseInt(texto);
+                conta = lista.consultar(documento);
+                if (conta == null) {
+                    JOptionPane.showMessageDialog(null, "Erro: documento não cadastrado.");
+                    valido = false;
+                }
+            } catch (NumberFormatException e) {
+                JOptionPane.showMessageDialog(null, "Erro: digite apenas números.");
+                valido = false;
+            }
+        } while (!valido);
+        return conta;
+    }
+
     public void incluir(ListaContas lista) {
         int novaInclusao;
         do {
