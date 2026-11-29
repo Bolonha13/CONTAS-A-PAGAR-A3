@@ -68,7 +68,7 @@ public class ContasVencidas {
             int vencimento = converterData(conta.getDataVencimento());
 
             if (vencimento >= inicio && vencimento <= fim
-                    && vencimento < hoje && conta.getValor() > 0) {
+                    && vencimento < hoje && conta.getSaldo() > 0) {
 
                 contasVencidas[quantidadeVencidas] = conta;
                 quantidadeVencidas++;
@@ -91,9 +91,28 @@ public class ContasVencidas {
             }
         }
 
-        System.out.println("RELATORIO DE CONTAS VENCIDAS");
-        System.out.println("Periodo: " + dataInicial + " ate " + dataFinal);
-        System.out.println("--------------------------------------------------------------------------");
+       if (quantidadeVencidas == 0) {
+
+    JOptionPane.showMessageDialog(null,
+            "Nenhuma conta vencida encontrada nesse periodo.");
+
+} else {
+
+    JOptionPane.showMessageDialog(null, "RELATORIO DE CONTAS VENCIDAS");
+
+    for (int i = 0; i < quantidadeVencidas; i++) {
+
+        Conta conta = contasVencidas[i];
+
+        String relatorio = "Vencimento: " + conta.getDataVencimento()
+                + " | Valor: R$ " + conta.getSaldo()
+                + " | Documento: " + conta.getDocumento()
+                + " | Descricao: " + conta.getDescricao()
+                + " | Beneficiario: " + conta.getBeneficiario();
+
+        JOptionPane.showMessageDialog(null, relatorio);
+    }
+}
 
         if (quantidadeVencidas == 0) {
 
@@ -110,7 +129,7 @@ public class ContasVencidas {
 
                 System.out.printf("%-12s %-12.2f %-12d %-20s %-20s%n",
                         conta.getDataVencimento(),
-                        conta.getValor(),
+                        conta.getSaldo(),
                         conta.getDocumento(),
                         conta.getDescricao(),
                         conta.getBeneficiario());
