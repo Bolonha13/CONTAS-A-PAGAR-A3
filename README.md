@@ -1,5 +1,5 @@
 # CONTAS-A-PAGAR-A3
-ia sugeriu esse texto: 
+
 Sistema de Contas a Pagar — Projeto A3
 
 Projeto acadêmico desenvolvido na Unidade Curricular Algoritmos e Programação, UNISUL.
