@@ -4,8 +4,10 @@ import contasapagar.estrutura.ListaContas;
 import contasapagar.modelo.Conta;
 import javax.swing.JOptionPane;
 
+// Cadastro de contas: inclusão e alteração (telas 1.1.1 e 1.1.2 do enunciado)
 public class Cadastro {
 
+    // Lê um documento novo (número maior que zero e ainda não cadastrado); devolve 0 se cancelar
     private int lerDocumento(ListaContas lista) {
         int documento = 0;
         boolean valido;
@@ -33,6 +35,7 @@ public class Cadastro {
         return documento;
     }
 
+    // Lê um texto que não pode ficar vazio (descrição ou beneficiário); devolve null se cancelar
     private String lerTexto(String pergunta) {
         String texto;
         boolean valido;
@@ -50,6 +53,7 @@ public class Cadastro {
         return texto.trim();
     }
 
+    // Lê o valor da conta (aceita vírgula ou ponto); devolve 0 se cancelar
     private double lerValor() {
         double valor = 0;
         boolean valido;
@@ -73,6 +77,7 @@ public class Cadastro {
         return valor;
     }
 
+    // Lê a data de vencimento (dd/mm/aaaa) e confere se ela existe; devolve null se cancelar
     private String lerData() {
         String data;
         boolean valido;
@@ -96,7 +101,7 @@ public class Cadastro {
                         JOptionPane.showMessageDialog(null, "Erro: mês ou ano inválido.");
                         valido = false;
                     } else {
-                        // descobre quantos dias tem o mês
+                        // Descobre quantos dias tem o mês
                         int diasDoMes;
                         if (mes == 2) {
                             if ((ano % 4 == 0 && ano % 100 != 0) || ano % 400 == 0) {
@@ -150,6 +155,7 @@ public class Cadastro {
         return conta;
     }
 
+    // Cadastra novas contas, com confirmação, até o usuário não querer mais
     public void incluir(ListaContas lista) {
         int novaInclusao;
         do {
@@ -196,6 +202,7 @@ public class Cadastro {
         } while (novaInclusao == JOptionPane.YES_OPTION);
     }
 
+    // Altera os dados de uma conta (menos o documento), com confirmação, até o usuário não querer mais
     public void alterar(ListaContas lista) {
         int novaAlteracao;
         do {
@@ -205,7 +212,7 @@ public class Cadastro {
                 return;
             }
 
-            // mostra os dados atuais
+            // Mostra os dados atuais
 
             String atuais = "DADOS ATUAIS"
                     + "\n\nDOCUMENTO: " + conta.getDocumento()
@@ -232,7 +239,7 @@ public class Cadastro {
             if (vencimento == null) {
                 return;
             }
-            // calcula quanto já foi pago, para ajustar o saldo
+            // Calcula quanto já foi pago, para ajustar o saldo
             double jaPago = conta.getValor() - conta.getSaldo();
             if (valor < jaPago) {
                 JOptionPane.showMessageDialog(null, "Erro: o novo valor não pode ser menor que o já pago (R$ "
