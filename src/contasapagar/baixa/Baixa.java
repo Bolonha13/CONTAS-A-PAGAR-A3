@@ -63,7 +63,16 @@ public class Baixa {
                 if (pagamento == null) {
                     return;
                 }
-               
+               while (validarPagamento(pagamento) == false) {
+
+    JOptionPane.showMessageDialog(null, "Valor de pagamento invalido.");
+
+    pagamento = JOptionPane.showInputDialog("Informe novamente o valor:");
+
+    if (pagamento == null) {
+        return;
+    }
+}
                 double valorPago = Double.parseDouble(pagamento);
                 while (valorPago <= 0 || valorPago > valor) {
 
@@ -74,7 +83,16 @@ public class Baixa {
                     if (pagamento == null) {
                         return;
                     }
+while (validarPagamento(pagamento) == false) {
 
+    JOptionPane.showMessageDialog(null, "Valor de pagamento invalido.");
+
+    pagamento = JOptionPane.showInputDialog("Informe novamente o valor:");
+
+    if (pagamento == null) {
+        return;
+    }
+}
                     valorPago = Double.parseDouble(pagamento);
                 }
                 double valorFinal = valor - valorPago;
@@ -103,4 +121,33 @@ public class Baixa {
 
         } while ("S".equalsIgnoreCase(novaBaixa));
     }
-}
+
+    }while("S".equalsIgnoreCase(novaBaixa));}
+
+    private boolean validarPagamento(String pagamento) {
+
+        if (pagamento.length() == 0) {
+            return false;
+        }
+
+        int pontos = 0;
+        int numeros = 0;
+
+        for (int i = 0; i < pagamento.length(); i++) {
+
+            if (pagamento.charAt(i) == '.') {
+                pontos++;
+            } else if (pagamento.charAt(i) >= '0'
+                    && pagamento.charAt(i) <= '9') {
+                numeros++;
+            } else {
+                return false;
+            }
+        }
+
+        if (pontos > 1 || numeros == 0) {
+            return false;
+        }
+
+        return true;
+    }
