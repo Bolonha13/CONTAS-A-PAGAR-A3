@@ -4,6 +4,7 @@ import javax.swing.JOptionPane;
 import contasapagar.estrutura.ListaContas;
 import contasapagar.cadastro.Cadastro;
 import contasapagar.cadastro.Consulta;
+import contasapagar.cadastro.Exclusao;
 
 public class Main {
 
@@ -46,7 +47,7 @@ public class Main {
                     break;
 
                 case 3:
-                    JOptionPane.showMessageDialog(null, "Exclusão de contas");
+                    new Exclusao().excluir(lista);
                     break;
 
                 case 4:
