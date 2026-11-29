@@ -195,4 +195,71 @@ public class Cadastro {
                     "Inclusão de conta", JOptionPane.YES_NO_OPTION);
         } while (novaInclusao == JOptionPane.YES_OPTION);
     }
+
+    public void alterar(ListaContas lista) {
+        int novaAlteracao;
+        do {
+            // Busca a conta; se cancelar, volta ao menu
+            Conta conta = buscarConta(lista);
+            if (conta == null) {
+                return;
+            }
+
+            // mostra os dados atuais
+
+            String atuais = "DADOS ATUAIS"
+                    + "\n\nDOCUMENTO: " + conta.getDocumento()
+                    + "\nDESCRIÇÃO: " + conta.getDescricao()
+                    + "\nBENEFICIÁRIO: " + conta.getBeneficiario()
+                    + "\nVALOR: R$ " + String.format("%.2f", conta.getValor())
+                    + "\nVENCIMENTO: " + conta.getDataVencimento();
+            JOptionPane.showMessageDialog(null, atuais);
+
+            // Lê os novos dados (o documento não pode ser alterado)
+            String descricao = lerTexto("Informe a nova descrição:");
+            if (descricao == null) {
+                return;
+            }
+            String beneficiario = lerTexto("Informe o novo beneficiário:");
+            if (beneficiario == null) {
+                return;
+            }
+            double valor = lerValor();
+            if (valor == 0) {
+                return;
+            }
+            String vencimento = lerData();
+            if (vencimento == null) {
+                return;
+            }
+            // calcula quanto já foi pago, para ajustar o saldo
+            double jaPago = conta.getValor() - conta.getSaldo();
+            if (valor < jaPago) {
+                JOptionPane.showMessageDialog(null, "Erro: o novo valor não pode ser menor que o já pago (R$ "
+                        + String.format("%.2f", jaPago) + ").");
+            } else {
+                // Mostra o resumo e pede confirmação
+                String resumo = "DOCUMENTO: " + conta.getDocumento()
+                        + "\nDESCRIÇÃO: " + descricao
+                        + "\nBENEFICIÁRIO: " + beneficiario
+                        + "\nVALOR: R$ " + String.format("%.2f", valor)
+                        + "\nVENCIMENTO: " + vencimento;
+                int resposta = JOptionPane.showConfirmDialog(null, resumo + "\n\nConfirma alteração?",
+                        "Alteração de conta", JOptionPane.YES_NO_OPTION);
+
+                if (resposta == JOptionPane.YES_OPTION) {
+                    conta.setDescricao(descricao);
+                    conta.setBeneficiario(beneficiario);
+                    conta.setValor(valor);
+                    conta.setSaldo(valor - jaPago);
+                    conta.setDataVencimento(vencimento);
+                    JOptionPane.showMessageDialog(null, "Conta alterada com sucesso!");
+                } else {
+                    JOptionPane.showMessageDialog(null, "Alteração cancelada.");
+                }
+            }
+            novaAlteracao = JOptionPane.showConfirmDialog(null, "Nova alteração?",
+                    "Alteração de conta", JOptionPane.YES_NO_OPTION);
+        } while (novaAlteracao == JOptionPane.YES_OPTION);
+    }
 }
