@@ -11,13 +11,34 @@ public class ContasVencidas {
         String dataInicial = JOptionPane.showInputDialog("Informe a data inicial (dd/mm/aaaa):");
 
         if (dataInicial == null) {
+
             return;
+            while (validarData(dataInicial) == false) {
+
+                JOptionPane.showMessageDialog(null, "Data invalida.");
+
+                dataInicial = JOptionPane.showInputDialog("Informe novamente a data inicial:");
+
+                if (dataInicial == null) {
+                    return;
+                }
+            }
         }
 
         String dataFinal = JOptionPane.showInputDialog("Informe a data final (dd/mm/aaaa):");
 
         if (dataFinal == null) {
             return;
+            while (validarData(dataFinal) == false) {
+
+                JOptionPane.showMessageDialog(null, "Data invalida.");
+
+                dataFinal = JOptionPane.showInputDialog("Informe novamente a data final:");
+
+                if (dataFinal == null) {
+                    return;
+                }
+            }
         }
 
         int inicio = converterData(dataInicial);
@@ -27,6 +48,16 @@ public class ContasVencidas {
 
         if (dataAtual == null) {
             return;
+            while (validarData(dataAtual) == false) {
+
+                JOptionPane.showMessageDialog(null, "Data invalida.");
+
+                dataAtual = JOptionPane.showInputDialog("Informe novamente a data atual:");
+
+                if (dataAtual == null) {
+                    return;
+                }
+            }
         }
 
         int hoje = converterData(dataAtual);
