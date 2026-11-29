@@ -5,6 +5,7 @@ import contasapagar.estrutura.ListaContas;
 import contasapagar.cadastro.Cadastro;
 import contasapagar.cadastro.Consulta;
 import contasapagar.cadastro.Exclusao;
+import contasapagar.baixa.Baixa;
 
 public class Main {
 
@@ -51,7 +52,7 @@ public class Main {
                     break;
 
                 case 4:
-                    JOptionPane.showMessageDialog(null, "Baixa de contas");
+                    new Baixa().realizarBaixa(lista);
                     break;
 
                 case 5:
