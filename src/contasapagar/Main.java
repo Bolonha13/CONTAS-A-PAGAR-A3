@@ -1,8 +1,9 @@
-
 package contasapagar;
 
 import javax.swing.JOptionPane;
 import contasapagar.estrutura.ListaContas;
+import contasapagar.cadastro.Cadastro;
+import contasapagar.cadastro.Consulta;
 
 public class Main {
 
@@ -37,11 +38,11 @@ public class Main {
             switch (opcao) {
 
                 case 1:
-                    JOptionPane.showMessageDialog(null, "Cadastro de contas");
+                    new Cadastro().incluir(lista);
                     break;
 
                 case 2:
-                    JOptionPane.showMessageDialog(null, "Consulta de contas");
+                    new Consulta().consultar(lista);
                     break;
 
                 case 3:
