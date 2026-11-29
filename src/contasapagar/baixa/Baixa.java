@@ -15,7 +15,29 @@ public class Baixa {
             if (texto == null) {
                 return;
             }
+            boolean valido;
 
+            do {
+                valido = true;
+                if (texto.length() == 0 || texto.length() > 9) {
+                    valido = false;
+                }
+
+                for (int i = 0; i < texto.length(); i++) {
+                    if (texto.charAt(i) < '0' || texto.charAt(i) > '9') {
+                        valido = false;
+                    }
+                }
+                if (valido == false) {
+                    JOptionPane.showMessageDialog(null, "Documento invalido.");
+                    texto = JOptionPane.showInputDialog("Informe novamente o documento:");
+
+                    if (texto == null) {
+                        return;
+                    }
+                }
+
+            } while (valido == false);
             int documento = Integer.parseInt(texto);
 
             Conta conta = lista.consultar(documento);
@@ -23,14 +45,14 @@ public class Baixa {
             if (conta == null) {
                 JOptionPane.showMessageDialog(null, "Conta nao encontrada.");
 
-            } else if (conta.getValor() <= 0) {
+            }  else if (conta.getSaldo() <= 0)  {
                 JOptionPane.showMessageDialog(null, "Conta ja quitada.");
 
             } else {
                 int doc = conta.getDocumento();
                 String descricao = conta.getDescricao();
                 String beneficiario = conta.getBeneficiario();
-                double valor = conta.getValor();
+               double valor = conta.getSaldo();
 
                 JOptionPane.showMessageDialog(null, "Documento: " + doc);
                 JOptionPane.showMessageDialog(null, "Descricao: " + descricao);
@@ -41,7 +63,7 @@ public class Baixa {
                 if (pagamento == null) {
                     return;
                 }
-
+               
                 double valorPago = Double.parseDouble(pagamento);
                 while (valorPago <= 0 || valorPago > valor) {
 
@@ -64,7 +86,7 @@ public class Baixa {
                     confirma = JOptionPane.showInputDialog("Digite S ou N:");
                 }
                 if ("S".equalsIgnoreCase(confirma)) {
-                    conta.setValor(valorFinal);
+                    conta.setSaldo(valorFinal);
                     JOptionPane.showMessageDialog(null, "Baixa realizada com sucesso!");
                 } else {
                     JOptionPane.showMessageDialog(null, "Baixa cancelada.");
