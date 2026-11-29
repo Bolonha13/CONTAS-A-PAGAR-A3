@@ -6,6 +6,7 @@ import contasapagar.cadastro.Cadastro;
 import contasapagar.cadastro.Consulta;
 import contasapagar.cadastro.Exclusao;
 import contasapagar.baixa.Baixa;
+import contasapagar.relatorios.Relatorios;
 
 public class Main {
 
@@ -56,7 +57,7 @@ public class Main {
                     break;
 
                 case 5:
-                    JOptionPane.showMessageDialog(null, "Relatórios");
+                    new Relatorios().contasPorPeriodo(lista);
                     break;
 
                 case 6:
