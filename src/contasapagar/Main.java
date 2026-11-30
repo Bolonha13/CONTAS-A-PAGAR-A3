@@ -23,15 +23,16 @@ public class Main {
             String entrada = JOptionPane.showInputDialog(
                     "===== SISTEMA DE CONTAS A PAGAR =====\n\n"
                     + "1 - Cadastrar conta\n"
-                    + "2 - Consultar conta\n"
-                    + "3 - Excluir conta\n"
-                    + "4 - Dar baixa em conta\n"
-                    + "5 - Relatórios\n"
-                    + "6 - Sair\n\n"
+                    + "2 - Alterar conta\n"
+                    + "3 - Consultar conta\n"
+                    + "4 - Excluir conta\n"
+                    + "5 - Dar baixa em conta\n"
+                    + "6 - Relatórios\n"
+                    + "7 - Sair\n\n"
                     + "Escolha uma opção:");
 
             if (entrada == null) {
-                opcao = 6;
+                opcao = 7;
             } else {
                 try {
                     opcao = Integer.parseInt(entrada);
@@ -47,18 +48,22 @@ public class Main {
                     break;
 
                 case 2:
+                    new Cadastro().alterar(lista);
+                    break;  
+
+                case 3:
                     new Consulta().consultar(lista);
                     break;
 
-                case 3:
+                case 4:
                     new Exclusao().excluir(lista);
                     break;
 
-                case 4:
+                case 5:
                     new Baixa().realizarBaixa(lista);
                     break;
 
-                case 5: {
+                case 6: {
                     int opcaoRelatorio;
 
                     do {
@@ -107,7 +112,7 @@ public class Main {
                     break;
                 }
 
-                case 6:
+                case 7:
                     JOptionPane.showMessageDialog(
                             null, "Encerrando sistema...");
                     break;
@@ -117,6 +122,6 @@ public class Main {
                             null, "Opção inválida!");
             }
 
-        } while (opcao != 6);
+        } while (opcao != 7);
     }
 }
