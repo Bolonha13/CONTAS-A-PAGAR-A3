@@ -9,7 +9,6 @@ import contasapagar.baixa.Baixa;
 import contasapagar.relatorios.BalancoDespesas;
 import contasapagar.relatorios.ContasVencidas;
 import contasapagar.relatorios.Relatorios;
-import contasapagar.modelo.Conta;
 
 public class Main {
 
@@ -48,7 +47,7 @@ public class Main {
                     break;
 
                 case 2:
-                    new BalancoDespesas().balancoPorPeriodo(lista);
+                    new Consulta().consultar(lista);
                     break;
 
                 case 3:
@@ -88,27 +87,7 @@ public class Main {
                                 break;
 
                             case 2:
-                                if (lista.getQuantidade() == 0) {
-                                    JOptionPane.showMessageDialog(null, "Nenhuma conta cadastrada.");
-                                } else {
-                                    Conta[] contas = new Conta[lista.getQuantidade()];
-
-                                    for (int i = 0; i < lista.getQuantidade(); i++) {
-                                        contas[i] = lista.getConta(i);
-                                    }
-
-                                    BalancoDespesas balanco = new BalancoDespesas();
-
-                                    double total = balanco.calcularTotal(contas, lista.getQuantidade());
-                                    String beneficiario = balanco.encontrarMaiorBeneficiario(contas, lista.getQuantidade());
-                                    double valorMaior = balanco.calcularValorMaiorBeneficiario(contas, lista.getQuantidade());
-
-                                    JOptionPane.showMessageDialog(null,
-                                            "BALANÇO DE DESPESAS\n\n"
-                                            + "Total de despesas: R$ " + String.format("%.2f", total)
-                                            + "\nBeneficiário com maior valor acumulado: " + beneficiario
-                                            + "\nValor acumulado: R$ " + String.format("%.2f", valorMaior));
-                                }
+                                new BalancoDespesas().balancoPorPeriodo(lista);
                                 break;
 
                             case 3:
@@ -119,7 +98,8 @@ public class Main {
                                 break;
 
                             default:
-                                JOptionPane.showMessageDialog(null, "Opção inválida!");
+                                JOptionPane.showMessageDialog(
+                                        null, "Opção inválida!");
                         }
 
                     } while (opcaoRelatorio != 4);
@@ -128,11 +108,13 @@ public class Main {
                 }
 
                 case 6:
-                    JOptionPane.showMessageDialog(null, "Encerrando sistema...");
+                    JOptionPane.showMessageDialog(
+                            null, "Encerrando sistema...");
                     break;
 
                 default:
-                    JOptionPane.showMessageDialog(null, "Opção inválida!");
+                    JOptionPane.showMessageDialog(
+                            null, "Opção inválida!");
             }
 
         } while (opcao != 6);

@@ -45,14 +45,14 @@ public class Baixa {
             if (conta == null) {
                 JOptionPane.showMessageDialog(null, "Conta nao encontrada.");
 
-            }  else if (conta.getSaldo() <= 0)  {
+            } else if (conta.getSaldo() <= 0) {
                 JOptionPane.showMessageDialog(null, "Conta ja quitada.");
 
             } else {
                 int doc = conta.getDocumento();
                 String descricao = conta.getDescricao();
                 String beneficiario = conta.getBeneficiario();
-               double valor = conta.getSaldo();
+                double valor = conta.getSaldo();
 
                 JOptionPane.showMessageDialog(null, "Documento: " + doc);
                 JOptionPane.showMessageDialog(null, "Descricao: " + descricao);
@@ -63,16 +63,16 @@ public class Baixa {
                 if (pagamento == null) {
                     return;
                 }
-               while (validarPagamento(pagamento) == false) {
+                while (validarPagamento(pagamento) == false) {
 
-    JOptionPane.showMessageDialog(null, "Valor de pagamento invalido.");
+                    JOptionPane.showMessageDialog(null, "Valor de pagamento invalido.");
 
-    pagamento = JOptionPane.showInputDialog("Informe novamente o valor:");
+                    pagamento = JOptionPane.showInputDialog("Informe novamente o valor:");
 
-    if (pagamento == null) {
-        return;
-    }
-}
+                    if (pagamento == null) {
+                        return;
+                    }
+                }
                 double valorPago = Double.parseDouble(pagamento);
                 while (valorPago <= 0 || valorPago > valor) {
 
@@ -83,16 +83,16 @@ public class Baixa {
                     if (pagamento == null) {
                         return;
                     }
-while (validarPagamento(pagamento) == false) {
+                    while (validarPagamento(pagamento) == false) {
 
-    JOptionPane.showMessageDialog(null, "Valor de pagamento invalido.");
+                        JOptionPane.showMessageDialog(null, "Valor de pagamento invalido.");
 
-    pagamento = JOptionPane.showInputDialog("Informe novamente o valor:");
+                        pagamento = JOptionPane.showInputDialog("Informe novamente o valor:");
 
-    if (pagamento == null) {
-        return;
-    }
-}
+                        if (pagamento == null) {
+                            return;
+                        }
+                    }
                     valorPago = Double.parseDouble(pagamento);
                 }
                 double valorFinal = valor - valorPago;
@@ -122,8 +122,6 @@ while (validarPagamento(pagamento) == false) {
         } while ("S".equalsIgnoreCase(novaBaixa));
     }
 
-    }while("S".equalsIgnoreCase(novaBaixa));}
-
     private boolean validarPagamento(String pagamento) {
 
         if (pagamento.length() == 0) {
@@ -150,4 +148,5 @@ while (validarPagamento(pagamento) == false) {
         }
 
         return true;
+    }
     }
