@@ -2,7 +2,6 @@ package contasapagar.relatorios;
 
 import contasapagar.estrutura.ListaContas;
 import contasapagar.modelo.Conta;
-
 import javax.swing.JOptionPane;
 
 public class BalancoDespesas {
@@ -116,5 +115,50 @@ public class BalancoDespesas {
         return total;
     }
 
+    public String encontrarMaiorBeneficiario(
+            ListaContas lista, int mes, int ano) {
+
+        String maiorBeneficiario = "-";
+        double maiorValor = 0;
+
+        for (int i = 0; i < lista.getQuantidade(); i++) {
+
+            Conta conta = lista.getConta(i);
+            String[] data = conta.getDataVencimento().split("/");
+
+            int mesVencimento = Integer.parseInt(data[1]);
+            int anoVencimento = Integer.parseInt(data[2]);
+
+            if (mesVencimento == mes && anoVencimento == ano) {
+
+                double soma = 0;
+
+                for (int j = 0; j < lista.getQuantidade(); j++) {
+
+                    Conta outraConta = lista.getConta(j);
+                    String[] outraData = outraConta.getDataVencimento().split("/");
+
+                    int outroMes = Integer.parseInt(outraData[1]);
+                    int outroAno = Integer.parseInt(outraData[2]);
+
+                    if (outroMes == mes && outroAno == ano
+                            && conta.getBeneficiario().equalsIgnoreCase(
+                                    outraConta.getBeneficiario())) {
+
+                        soma = soma + outraConta.getValor();
+                    }
+                }
+
+                if (soma > maiorValor) {
+                    maiorValor = soma;
+                    maiorBeneficiario = conta.getBeneficiario();
+                }
+            }
+        }
+
+        return maiorBeneficiario;
+    }
 }
+
+
    
