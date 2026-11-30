@@ -91,52 +91,30 @@ public class ContasVencidas {
             }
         }
 
-       if (quantidadeVencidas == 0) {
-
-    JOptionPane.showMessageDialog(null,
-            "Nenhuma conta vencida encontrada nesse periodo.");
-
-} else {
-
-    JOptionPane.showMessageDialog(null, "RELATORIO DE CONTAS VENCIDAS");
-
-    for (int i = 0; i < quantidadeVencidas; i++) {
-
-        Conta conta = contasVencidas[i];
-
-        String relatorio = "Vencimento: " + conta.getDataVencimento()
-                + " | Valor: R$ " + conta.getSaldo()
-                + " | Documento: " + conta.getDocumento()
-                + " | Descricao: " + conta.getDescricao()
-                + " | Beneficiario: " + conta.getBeneficiario();
-
-        JOptionPane.showMessageDialog(null, relatorio);
-    }
-}
-
         if (quantidadeVencidas == 0) {
 
-            System.out.println("Nenhuma conta vencida encontrada nesse periodo.");
+            JOptionPane.showMessageDialog(null,
+                    "Nenhuma conta vencida encontrada nesse periodo.");
 
         } else {
 
-            System.out.printf("%-12s %-12s %-12s %-20s %-20s%n",
-                    "Vencimento", "Valor", "Documento", "Descricao", "Beneficiario");
+            JOptionPane.showMessageDialog(null, "RELATORIO DE CONTAS VENCIDAS");
 
             for (int i = 0; i < quantidadeVencidas; i++) {
 
                 Conta conta = contasVencidas[i];
 
-                System.out.printf("%-12s %-12.2f %-12d %-20s %-20s%n",
-                        conta.getDataVencimento(),
-                        conta.getSaldo(),
-                        conta.getDocumento(),
-                        conta.getDescricao(),
-                        conta.getBeneficiario());
+                String relatorio = "Vencimento: " + conta.getDataVencimento()
+                        + " | Valor: R$ " + conta.getSaldo()
+                        + " | Documento: " + conta.getDocumento()
+                        + " | Descricao: " + conta.getDescricao()
+                        + " | Beneficiario: " + conta.getBeneficiario();
+
+                JOptionPane.showMessageDialog(null, relatorio);
             }
         }
 
-        System.out.println("--------------------------------------------------------------------------");
+      
     }
 
     private int converterData(String data) {
