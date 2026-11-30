@@ -48,7 +48,7 @@ public class Main {
                     break;
 
                 case 2:
-                    new Consulta().consultar(lista);
+                    new BalancoDespesas().balancoPorPeriodo(lista);
                     break;
 
                 case 3:
